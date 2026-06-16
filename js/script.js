@@ -99,7 +99,7 @@
     },
     {
       title: "Portfolio",
-      desc: "A clean, modern profile application that brings together portfolio, GitHub, LinkedIn, and social links into a single elegant interface with smooth animations and full responsiveness.",
+      desc: "A responsive React and TypeScript portfolio site presenting my work, skills, and professional presence with clean design and fluid animations.",
       image: "./assets/port.png",
       tags: ["Featured", "Portfolio"],
       tech: ["React.js", "TypeScript", "Tailwind CSS"],
@@ -110,7 +110,7 @@
     },
     {
       title: "ArchKode-Portfolio",
-      desc: "A clean, modern profile application that brings together portfolio, GitHub, LinkedIn, and social links into a single elegant interface with smooth animations and full responsiveness.",
+      desc: "The ARCHKODE brand hub — a vanilla HTML, CSS, and JavaScript portfolio built during my CodeAlpha internship, featuring data-driven rendering, custom cursor interactions, tilt cards, and the full ARCHKODE design system.",
       image: "./assets/archkodePf.png",
       tags: ["Featured", "ArchKode-Portfolio"],
       tech: ["React.js", "TypeScript", "Tailwind CSS"],
@@ -485,33 +485,33 @@
 
   emailjs.init({ publicKey: EJS.publicKey });
 
-  const form        = document.getElementById("contactForm");
+  const form = document.getElementById("contactForm");
   const formSuccess = document.getElementById("formSuccess");
-  const formError   = document.getElementById("formError");
- 
+  const formError = document.getElementById("formError");
+
   if (form) {
     form.addEventListener("submit", (e) => {
       e.preventDefault();
- 
-      const btn      = form.querySelector('button[type="submit"]');
+
+      const btn = form.querySelector('button[type="submit"]');
       const origHTML = btn.innerHTML;
 
-      btn.innerHTML  = `<i class="fa-solid fa-spinner fa-spin" style="margin-right:.5rem"></i> Sending…`;
-      btn.disabled   = true;
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin" style="margin-right:.5rem"></i> Sending…`;
+      btn.disabled = true;
       if (formError) formError.classList.remove("show");
- 
+
       const templateParams = {
-        from_name:  document.getElementById("fname").value.trim(),
+        from_name: document.getElementById("fname").value.trim(),
         from_email: document.getElementById("femail").value.trim(),
-        subject:    document.getElementById("fsubject").value.trim(),
-        message:    document.getElementById("fmessage").value.trim(),
+        subject: document.getElementById("fsubject").value.trim(),
+        message: document.getElementById("fmessage").value.trim(),
       };
- 
+
       emailjs
         .send(EJS.serviceId, EJS.templateId, templateParams)
         .then(() => {
           btn.innerHTML = origHTML;
-          btn.disabled  = false;
+          btn.disabled = false;
           form.reset();
           formSuccess.classList.add("show");
           setTimeout(() => formSuccess.classList.remove("show"), 6000);
@@ -519,7 +519,7 @@
         .catch((err) => {
           console.error("EmailJS error:", err);
           btn.innerHTML = origHTML;
-          btn.disabled  = false;
+          btn.disabled = false;
           if (formError) formError.classList.add("show");
           setTimeout(() => formError.classList.remove("show"), 6000);
         });
@@ -539,4 +539,3 @@
     });
   };
 })();
-
