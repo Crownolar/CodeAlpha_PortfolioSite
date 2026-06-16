@@ -122,8 +122,9 @@
     {
       title: "Noor",
       desc: "A full mobile music player with layered dark UI, genre filters, animated waveform indicator, mini progress bar, and a complete full-screen dashboard.",
-      image: './assets/Noor.png',
-      gradient: "linear-gradient(135deg, #2a0a10 0%, #4a1020 50%, #1a0508 100%)",
+      image: "./assets/Noor.png",
+      gradient:
+        "linear-gradient(135deg, #2a0a10 0%, #4a1020 50%, #1a0508 100%)",
       iconClass: "fa-solid fa-music",
       tags: ["Mobile App", "Music"],
       tech: ["HTML", "CSS", "JavaScript"],
@@ -135,8 +136,9 @@
     {
       title: "Cornerstone",
       desc: "Editorial dark-theme image gallery with space-themed categories, lightbox viewer with filmstrip navigation, and dynamic category filtering.",
-      image: './assets/Cornerstone.png',
-      gradient: "linear-gradient(135deg, #0a1628 0%, #102040 50%, #0a1020 100%)",
+      image: "./assets/Cornerstone.png",
+      gradient:
+        "linear-gradient(135deg, #0a1628 0%, #102040 50%, #0a1020 100%)",
       iconClass: "fa-solid fa-images",
       tags: ["Web App", "Gallery"],
       tech: ["HTML", "CSS", "JavaScript"],
@@ -180,7 +182,6 @@
     },
   ];
 
-
   const renderSkills = () => {
     const grid = document.getElementById("skillsGrid");
     if (!grid) return;
@@ -196,10 +197,10 @@
           <div class="pfSkillsFill" data-width="${skill.level}"></div>
         </div>
         <span class="pfSkillsPct">${skill.level}%</span>
-      </div>`
+      </div>`,
       )
       .join("");
-  }
+  };
 
   const buildProjectVisual = (project) => {
     if (project.image) {
@@ -209,7 +210,7 @@
       <div class="pfProjectImgInner" style="background:${project.gradient}">
         <i class="${project.iconClass} pfProjectIcon"></i>
       </div>`;
-  }
+  };
 
   const renderProjects = () => {
     const grid = document.getElementById("projectsGrid");
@@ -241,58 +242,75 @@
           </div>
           ${project.archkode ? `<span class="pfArchkodeStamp">An ARCHKODE Project</span>` : ""}
         </div>
-      </div>`
+      </div>`,
       )
       .join("");
-  }
+  };
 
   renderSkills();
   renderProjects();
 
   const orb = document.querySelector(".cursorOrb");
   const dot = document.querySelector(".cursorDot");
-  let mouseX = 0, mouseY = 0, orbX = 0, orbY = 0;
+  let mouseX = 0,
+    mouseY = 0,
+    orbX = 0,
+    orbY = 0;
 
   document.addEventListener("mousemove", (e) => {
     mouseX = e.clientX;
     mouseY = e.clientY;
     dot.style.left = mouseX + "px";
-    dot.style.top  = mouseY + "px";
+    dot.style.top = mouseY + "px";
   });
 
   (function animateOrb() {
     orbX += (mouseX - orbX) * 0.1;
     orbY += (mouseY - orbY) * 0.1;
     orb.style.left = orbX + "px";
-    orb.style.top  = orbY + "px";
+    orb.style.top = orbY + "px";
     requestAnimationFrame(animateOrb);
   })();
 
   document.addEventListener("mouseover", (e) => {
-    if (e.target.closest("a, button, .pfSkillsCard, .pfProjectCard, input, textarea")) {
+    if (
+      e.target.closest(
+        "a, button, .pfSkillsCard, .pfProjectCard, input, textarea",
+      )
+    ) {
       document.body.classList.add("cursor-hover");
     }
   });
   document.addEventListener("mouseout", (e) => {
-    if (e.target.closest("a, button, .pfSkillsCard, .pfProjectCard, input, textarea")) {
+    if (
+      e.target.closest(
+        "a, button, .pfSkillsCard, .pfProjectCard, input, textarea",
+      )
+    ) {
       document.body.classList.remove("cursor-hover");
     }
   });
 
   const header = document.querySelector("header");
-  window.addEventListener("scroll", () => {
-    header.classList.toggle("scrolled", window.scrollY > 30);
-    updateActiveDot();
-    updateNavLinks();
-  }, { passive: true });
+  window.addEventListener(
+    "scroll",
+    () => {
+      header.classList.toggle("scrolled", window.scrollY > 30);
+      updateActiveDot();
+      updateNavLinks();
+    },
+    { passive: true },
+  );
 
-  const burger     = document.getElementById("navBurger");
+  const burger = document.getElementById("navBurger");
   const mobileMenu = document.getElementById("mobileMenu");
 
   burger.addEventListener("click", () => {
     burger.classList.toggle("open");
     mobileMenu.classList.toggle("open");
-    document.body.style.overflow = mobileMenu.classList.contains("open") ? "hidden" : "";
+    document.body.style.overflow = mobileMenu.classList.contains("open")
+      ? "hidden"
+      : "";
   });
 
   document.querySelectorAll(".pfMobileNav").forEach((link) => {
@@ -314,11 +332,13 @@
       if (el && el.offsetTop <= mid) active = i;
     });
     dots.forEach((d, i) => d.classList.toggle("active", i === active));
-  }
+  };
 
   dots.forEach((dot, i) => {
     dot.addEventListener("click", () => {
-      document.getElementById(sectionIds[i])?.scrollIntoView({ behavior: "smooth" });
+      document
+        .getElementById(sectionIds[i])
+        ?.scrollIntoView({ behavior: "smooth" });
     });
   });
 
@@ -329,20 +349,25 @@
           entry.target.classList.add("visible");
           revealObserver.unobserve(entry.target);
 
-          entry.target.querySelectorAll(".pfSkillsFill").forEach(observeSkillBar);
-          if (entry.target.classList.contains("tiltCard")) addTilt(entry.target);
-          if (entry.target.classList.contains("pfMagBtn"))  addMag(entry.target);
+          entry.target
+            .querySelectorAll(".pfSkillsFill")
+            .forEach(observeSkillBar);
+          if (entry.target.classList.contains("tiltCard"))
+            addTilt(entry.target);
+          if (entry.target.classList.contains("pfMagBtn")) addMag(entry.target);
         }
       });
     },
-    { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+    { threshold: 0.12, rootMargin: "0px 0px -40px 0px" },
   );
 
   const observeReveal = () => {
-    document.querySelectorAll(".revealUp, .revealLeft, .revealRight").forEach((el) => {
-      revealObserver.observe(el);
-    });
-  }
+    document
+      .querySelectorAll(".revealUp, .revealLeft, .revealRight")
+      .forEach((el) => {
+        revealObserver.observe(el);
+      });
+  };
   observeReveal();
 
   const skillBarObserver = new IntersectionObserver(
@@ -350,25 +375,31 @@
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           const fill = entry.target;
-          setTimeout(() => { fill.style.width = fill.dataset.width + "%"; }, 200);
+          setTimeout(() => {
+            fill.style.width = fill.dataset.width + "%";
+          }, 200);
           skillBarObserver.unobserve(fill);
         }
       });
     },
-    { threshold: 0.5 }
+    { threshold: 0.5 },
   );
 
-  const observeSkillBar = (fill) => { skillBarObserver.observe(fill); }
+  const observeSkillBar = (fill) => {
+    skillBarObserver.observe(fill);
+  };
 
   const animateCounter = (el, target, duration = 1800) => {
     let start = 0;
     const step = target / (duration / 16);
     const timer = setInterval(() => {
       start += step;
-      if (start >= target) { el.textContent = target; clearInterval(timer); }
-      else el.textContent = Math.floor(start);
+      if (start >= target) {
+        el.textContent = target;
+        clearInterval(timer);
+      } else el.textContent = Math.floor(start);
     }, 16);
-  }
+  };
 
   const counterObserver = new IntersectionObserver(
     (entries) => {
@@ -379,19 +410,23 @@
         }
       });
     },
-    { threshold: 0.8 }
+    { threshold: 0.8 },
   );
 
-  document.querySelectorAll(".pfStatNum[data-count]").forEach((el) => counterObserver.observe(el));
+  document
+    .querySelectorAll(".pfStatNum[data-count]")
+    .forEach((el) => counterObserver.observe(el));
 
-  const typeEl  = document.getElementById("typewriter");
+  const typeEl = document.getElementById("typewriter");
   const phrases = [
     "modern web applications.",
     "clean, responsive interfaces.",
     "user-focused digital products.",
     "real-world impact.",
   ];
-  let phraseIdx = 0, charIdx = 0, deleting = false;
+  let phraseIdx = 0,
+    charIdx = 0,
+    deleting = false;
 
   const typeLoop = () => {
     const current = phrases[phraseIdx];
@@ -413,61 +448,95 @@
       return;
     }
     setTimeout(typeLoop, deleting ? 35 : 70);
-  }
+  };
   setTimeout(typeLoop, 800);
 
   const addTilt = (card) => {
     card.addEventListener("mousemove", (e) => {
-      const r  = card.getBoundingClientRect();
-      const dx = (e.clientX - (r.left + r.width  / 2)) / (r.width  / 2);
-      const dy = (e.clientY - (r.top  + r.height / 2)) / (r.height / 2);
+      const r = card.getBoundingClientRect();
+      const dx = (e.clientX - (r.left + r.width / 2)) / (r.width / 2);
+      const dy = (e.clientY - (r.top + r.height / 2)) / (r.height / 2);
       card.style.transform = `perspective(1000px) rotateY(${dx * 5}deg) rotateX(${-dy * 5}deg) translateZ(10px)`;
     });
-    card.addEventListener("mouseleave", () => { card.style.transform = ""; });
-  }
+    card.addEventListener("mouseleave", () => {
+      card.style.transform = "";
+    });
+  };
 
   const addMag = (btn) => {
     btn.addEventListener("mousemove", (e) => {
-      const r  = btn.getBoundingClientRect();
-      const dx = (e.clientX - (r.left + r.width  / 2)) * 0.28;
-      const dy = (e.clientY - (r.top  + r.height / 2)) * 0.28;
+      const r = btn.getBoundingClientRect();
+      const dx = (e.clientX - (r.left + r.width / 2)) * 0.28;
+      const dy = (e.clientY - (r.top + r.height / 2)) * 0.28;
       btn.style.transform = `translate(${dx}px, ${dy}px)`;
     });
-    btn.addEventListener("mouseleave", () => { btn.style.transform = ""; });
-  }
+    btn.addEventListener("mouseleave", () => {
+      btn.style.transform = "";
+    });
+  };
 
   document.querySelectorAll(".pfMagBtn").forEach(addMag);
 
+  const EJS = {
+    publicKey: "yKCyCD_Q9lrCXxSkn",
+    serviceId: "service_tacocnd",
+    templateId: "template_ka4mcm7",
+  };
+
+  emailjs.init({ publicKey: EJS.publicKey });
+
   const form        = document.getElementById("contactForm");
   const formSuccess = document.getElementById("formSuccess");
-
+  const formError   = document.getElementById("formError");
+ 
   if (form) {
     form.addEventListener("submit", (e) => {
       e.preventDefault();
-      const btn = form.querySelector('button[type="submit"]');
-      const orig = btn.innerHTML;
-      btn.textContent = "Sending…";
-      btn.disabled = true;
-      setTimeout(() => {
-        btn.innerHTML = orig;
-        btn.disabled  = false;
-        form.reset();
-        formSuccess.classList.add("show");
-        setTimeout(() => formSuccess.classList.remove("show"), 5000);
-      }, 1400);
+ 
+      const btn      = form.querySelector('button[type="submit"]');
+      const origHTML = btn.innerHTML;
+
+      btn.innerHTML  = `<i class="fa-solid fa-spinner fa-spin" style="margin-right:.5rem"></i> Sending…`;
+      btn.disabled   = true;
+      if (formError) formError.classList.remove("show");
+ 
+      const templateParams = {
+        from_name:  document.getElementById("fname").value.trim(),
+        from_email: document.getElementById("femail").value.trim(),
+        subject:    document.getElementById("fsubject").value.trim(),
+        message:    document.getElementById("fmessage").value.trim(),
+      };
+ 
+      emailjs
+        .send(EJS.serviceId, EJS.templateId, templateParams)
+        .then(() => {
+          btn.innerHTML = origHTML;
+          btn.disabled  = false;
+          form.reset();
+          formSuccess.classList.add("show");
+          setTimeout(() => formSuccess.classList.remove("show"), 6000);
+        })
+        .catch((err) => {
+          console.error("EmailJS error:", err);
+          btn.innerHTML = origHTML;
+          btn.disabled  = false;
+          if (formError) formError.classList.add("show");
+          setTimeout(() => formError.classList.remove("show"), 6000);
+        });
     });
   }
 
   const updateNavLinks = () => {
     const scrollY = window.scrollY + 100;
     sectionIds.forEach((id) => {
-      const el   = document.getElementById(id);
+      const el = document.getElementById(id);
       const link = document.querySelector(`.pfNavLink[href="#${id}"]`);
       if (el && link) {
-        const inView = scrollY >= el.offsetTop && scrollY < el.offsetTop + el.offsetHeight;
+        const inView =
+          scrollY >= el.offsetTop && scrollY < el.offsetTop + el.offsetHeight;
         link.style.color = inView ? "var(--text-primary)" : "";
       }
     });
-  }
-
+  };
 })();
+

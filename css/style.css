@@ -1168,6 +1168,23 @@ header.scrolled {
   display: flex;
 }
 
+.pfFormError {
+  display: none;
+  align-items: center;
+  gap: 0.6rem;
+  color: #f87171;
+  font-size: 0.88rem;
+  font-weight: 500;
+  padding: 0.8rem 1rem;
+  background: rgba(248, 113, 113, 0.08);
+  border: 1px solid rgba(248, 113, 113, 0.2);
+  border-radius: var(--r-sm);
+}
+
+.pfFormError.show {
+  display: flex;
+}
+
 .pfFooter {
   border-top: 1px solid var(--border);
   padding: 2rem 0;
