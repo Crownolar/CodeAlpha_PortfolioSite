@@ -3,130 +3,90 @@
 
   const skills = [
     {
-      name: "React.js",
-      level: 90,
-      icon: "fa-brands fa-react",
-      desc: "Component architecture, hooks, state management, routing.",
-    },
-    {
       name: "JavaScript",
-      level: 90,
       icon: "fa-brands fa-js",
-      desc: "DOM manipulation, events, async patterns, ES6+.",
+      desc: "Modern JavaScript, DOM APIs, asynchronous patterns, and frontend application logic.",
     },
     {
-      name: "TypeScript",
-      level: 10,
-      icon: "fa-solid fa-code",
-      desc: "Type-safe components, interfaces, and scalable codebases.",
-    },
-    {
-      name: "Python",
-      level: 15,
-      icon: "fa-brands fa-python",
-      desc: "Scripting, automation, and core programming fundamentals.",
-    },
-    {
-      name: "UI/UX Design",
-      level: 35,
-      icon: "fa-solid fa-palette",
-      desc: "Visual hierarchy, color systems, interaction design.",
-    },
-    {
-      name: "Node.js",
-      level: 10,
-      icon: "fa-brands fa-node-js",
-      desc: "REST APIs, server logic, and backend fundamentals.",
+      name: "React",
+      icon: "fa-brands fa-react",
+      desc: "Component-based interfaces, hooks, state, routing, and reusable UI architecture.",
     },
     {
       name: "Next.js",
-      level: 5,
-      icon: "fa-solid fa-globe",
-      desc: "Server-rendered React apps, routing, and performance.",
+      icon: "fa-solid fa-layer-group",
+      desc: "Practical experience adapting to Next.js applications and frontend workflows.",
     },
     {
-      name: "MongoDB",
-      level: 5,
-      icon: "fa-solid fa-database",
-      desc: "Document modeling and database fundamentals.",
+      name: "Tailwind CSS",
+      icon: "fa-solid fa-wind",
+      desc: "Responsive styling, utility-driven layouts, and consistent interface systems.",
+    },
+    {
+      name: "RESTful APIs",
+      icon: "fa-solid fa-plug",
+      desc: "Integrating frontend applications with backend services and data workflows.",
+    },
+    {
+      name: "Git & GitHub",
+      icon: "fa-brands fa-github",
+      desc: "Version control, repository workflows, collaboration, and project delivery.",
+    },
+    {
+      name: "HTML5 & CSS3",
+      icon: "fa-brands fa-html5",
+      desc: "Semantic markup, responsive layouts, accessibility-minded structure, and CSS.",
+    },
+    {
+      name: "Deployment",
+      icon: "fa-solid fa-cloud-arrow-up",
+      desc: "Production frontend deployment and hosting with Vercel and Surge.",
     },
   ];
 
   const projects = [
     {
-      title: "LEADcap",
-      desc: "A national-scale public health and regulatory intelligence platform designed to monitor lead contamination, manage sample lifecycles, and provide data-driven insights for agencies like the Ministry of Health, NAFDAC, and research stakeholders.",
+      title: "LEADCAP",
+      role: "Lead Frontend Engineer · SIWES",
+      desc: "A scalable public-health surveillance platform designed to monitor, analyze, and manage lead contamination and heavy-metal exposure across regions. I worked on role-specific interfaces, sample classification logic, data-intensive workflows, pagination, and frontend performance for a system supporting 10,000+ records.",
       image: "./assets/Leadcap-profile.png",
-      tags: ["Featured", "Public Health"],
-      tech: ["React.js", "Tailwind CSS", "Redux Toolkit", "Vite", "Recharts"],
+      tags: ["01 · Flagship", "Public Health"],
+      tech: ["React", "JavaScript", "Tailwind CSS", "REST APIs", "Vercel"],
       github: "https://github.com/Crownolar/LeadCap",
       live: "https://www.leadcap.ng/",
       featured: true,
       archkode: false,
     },
     {
-      title: "FRED",
-      desc: "A modern web platform focused on delivering a clean, responsive, and professional digital experience with strong usability, accessibility, and structured content presentation.",
-      image: "./assets/fred.png",
-      tags: ["Featured", "Web App"],
-      tech: ["React.js", "JavaScript", "Tailwind CSS"],
-      github: "https://github.com/myAIpathwayDev/fred_frontend",
-      live: "https://www.findatfred.com/",
+      title: "SMAPDEV",
+      role: "Independent Frontend Developer",
+      desc: "A research-network platform built independently in collaboration with researchers. The platform presents research areas, outcomes, researchers, collaborations, mentorship, gallery content, and contact information. I handled the frontend implementation, stakeholder communication, and deployment, delivering the initial platform in approximately two weeks.",
+      image: "./assets/smapdev.png",
+      tags: ["02 · Flagship", "Research"],
+      tech: ["React", "JavaScript", "Tailwind CSS", "Vite", "Vercel"],
+      github: "https://github.com/Crownolar/SmapDev",
+      live: "https://smap-dev.vercel.app/",
       featured: false,
       archkode: false,
     },
     {
-      title: "CoreNet",
-      desc: "A task management web application that streamlines task assignments, enables real-time progress tracking, and improves team productivity for administrators and team members.",
-      image: "./assets/Corenet.png",
-      tags: ["Featured", "Productivity"],
-      tech: ["React.js", "CSS", "Node.js"],
-      github: "https://github.com/Crownolar/CoreNet-Application",
-      live: "https://corenetapplication.onrender.com/",
-      featured: false,
-      archkode: true,
-    },
-    {
-      title: "MyProfile",
-      desc: "A clean, modern profile application that brings together portfolio, GitHub, LinkedIn, and social links into a single elegant interface with smooth animations and full responsiveness.",
-      image: "./assets/Profile.png",
-      tags: ["Featured", "Profile"],
-      tech: ["React.js", "TypeScript", "Tailwind CSS"],
-      github: "https://github.com/Crownolar/Profile-Link",
-      live: "https://oriadeprofile.vercel.app/",
-      featured: false,
-      archkode: true,
-    },
-    {
-      title: "Portfolio",
-      desc: "A responsive React and TypeScript portfolio site presenting my work, skills, and professional presence with clean design and fluid animations.",
-      image: "./assets/port.png",
-      tags: ["Featured", "Portfolio"],
-      tech: ["React.js", "TypeScript", "Tailwind CSS"],
-      github: "https://github.com/Crownolar/Portfolio",
-      live: "https://oriade.vercel.app/",
-      featured: false,
-      archkode: true,
-    },
-    {
-      title: "ArchKode-Portfolio",
-      desc: "The ARCHKODE brand hub — a vanilla HTML, CSS, and JavaScript portfolio built during my CodeAlpha internship, featuring data-driven rendering, custom cursor interactions, tilt cards, and the full ARCHKODE design system.",
+      title: "ARCHKODE Portfolio",
+      role: "Independent Developer",
+      desc: "My personal portfolio site, built with vanilla HTML, CSS, and JavaScript. It uses data-driven rendering, custom cursor interactions, tilt cards, animated reveals, responsive layouts, and an EmailJS contact workflow.",
       image: "./assets/archkodePf.png",
-      tags: ["Featured", "ArchKode-Portfolio"],
-      tech: ["React.js", "TypeScript", "Tailwind CSS"],
-      github: "https://github.com/Crownolar/CodeAlpha_PortfolioSite",
+      tags: ["Portfolio", "Vanilla JS"],
+      tech: ["HTML5", "CSS3", "JavaScript", "EmailJS"],
+      github: "https://github.com/Crownolar/ARCHKODE_PortfolioSite",
       live: "https://archkode-port.vercel.app/",
       featured: false,
       archkode: true,
     },
     {
       title: "Noor",
-      desc: "A full mobile music player with layered dark UI, genre filters, animated waveform indicator, mini progress bar, and a complete full-screen dashboard.",
+      role: "Frontend Project",
+      desc: "An interactive browser-based audio experience with playback controls, persisted state, recently played items, volume controls, and responsive navigation.",
       image: "./assets/Noor.png",
-      gradient:
-        "linear-gradient(135deg, #2a0a10 0%, #4a1020 50%, #1a0508 100%)",
-      iconClass: "fa-solid fa-music",
-      tags: ["Mobile App", "Music"],
+      tags: ["Audio", "Web App"],
       tech: ["HTML", "CSS", "JavaScript"],
       github: "https://github.com/Crownolar/CodeAlpha_MusicPlayer",
       live: "https://archkode-noor.vercel.app/",
@@ -135,12 +95,10 @@
     },
     {
       title: "Cornerstone",
-      desc: "Editorial dark-theme image gallery with space-themed categories, lightbox viewer with filmstrip navigation, and dynamic category filtering.",
+      role: "Frontend Project",
+      desc: "A responsive interactive image gallery with filtering, lightbox viewing, keyboard navigation, touch interactions, and animated UI behaviour.",
       image: "./assets/Cornerstone.png",
-      gradient:
-        "linear-gradient(135deg, #0a1628 0%, #102040 50%, #0a1020 100%)",
-      iconClass: "fa-solid fa-images",
-      tags: ["Web App", "Gallery"],
+      tags: ["Gallery", "Web App"],
       tech: ["HTML", "CSS", "JavaScript"],
       github: "https://github.com/Crownolar/CodeAlpha_ImageGallery",
       live: "https://archkode-cornerstone.vercel.app/",
@@ -148,10 +106,35 @@
       archkode: true,
     },
     {
+      title: "FRED",
+      role: "Frontend Engineer · Volunteer",
+      desc: "Contributed to a marketplace platform intended to help local-market sellers receive orders and conduct transactions more seamlessly. Worked on seller-profile functionality, listing uploads, preview-image rendering, and seller-dashboard features in a Next.js codebase.",
+      image: "./assets/fred.png",
+      tags: ["Marketplace", "Volunteer"],
+      tech: ["Next.js", "React", "JavaScript"],
+      github: "https://github.com/myAIpathwayDev/fred_frontend",
+      live: "https://www.findatfred.com/marketplace",
+      featured: false,
+      archkode: false,
+    },
+    {
+      title: "CoreNet",
+      role: "Frontend Engineer · Group Project",
+      desc: "A group project from my 2023 learning period focused on team task management. The original deployment is no longer reliably available, but the project represents an earlier stage of my frontend development journey.",
+      image: "./assets/Corenet.png",
+      tags: ["Legacy", "Group Project"],
+      tech: ["React", "CSS"],
+      github: "https://github.com/Crownolar/CoreNet-Application",
+      live: "",
+      featured: false,
+      archkode: true,
+    },
+    {
       title: "Smart Task Manager",
-      desc: "A clean and intuitive task management application focused on productivity, simplicity, and user-friendly interaction.",
+      role: "Frontend Project",
+      desc: "A clean task management application focused on productivity, simplicity, and user-friendly interaction.",
       image: "./assets/Taskflow.png",
-      tags: ["Productivity", "UI"],
+      tags: ["Productivity", "JavaScript"],
       tech: ["JavaScript", "HTML", "CSS"],
       github: "https://github.com/Crownolar/Smart-Task-Manager",
       live: "https://smart-taskmanager.surge.sh",
@@ -160,7 +143,8 @@
     },
     {
       title: "Weathora",
-      desc: "A responsive weather application that provides location-based forecasts and detailed weather insights using real-time API data.",
+      role: "Frontend Project",
+      desc: "A responsive weather application using real-time API data to present location-based forecasts and weather insights.",
       image: "./assets/wapp.png",
       tags: ["API", "Weather"],
       tech: ["JavaScript", "OpenWeather API", "HTML", "CSS"],
@@ -171,10 +155,11 @@
     },
     {
       title: "Expense Tracker",
-      desc: "A responsive web app for tracking income and expenses with real-time balance updates and persistent local storage for a seamless user experience.",
+      role: "Frontend Project",
+      desc: "A responsive application for tracking income and expenses with real-time balance updates and persistent local storage.",
       image: "./assets/Etracker.png",
       tags: ["Finance", "UI"],
-      tech: ["React.js", "Tailwind CSS"],
+      tech: ["React", "Tailwind CSS"],
       github: "https://github.com/Crownolar/Expense-Tracker",
       live: "https://expense-trail.surge.sh",
       featured: false,
@@ -193,10 +178,6 @@
         <div class="pfSkillsIcon"><i class="${skill.icon}"></i></div>
         <h3>${skill.name}</h3>
         <p>${skill.desc}</p>
-        <div class="pfSkillsBar">
-          <div class="pfSkillsFill" data-width="${skill.level}"></div>
-        </div>
-        <span class="pfSkillsPct">${skill.level}%</span>
       </div>`,
       )
       .join("");
@@ -223,12 +204,8 @@
         <div class="pfProjectImg">
           ${buildProjectVisual(project)}
           <div class="pfProjectOverlay">
-            <a href="${project.live}" target="_blank" rel="noopener" class="pfProjectLink pfMagBtn">
-              <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo
-            </a>
-            <a href="${project.github}" target="_blank" rel="noopener" class="pfProjectLink pfProjectLinkGhost pfMagBtn">
-              <i class="fa-brands fa-github"></i> GitHub
-            </a>
+            ${project.live ? `<a href="${project.live}" target="_blank" rel="noopener" class="pfProjectLink pfMagBtn"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo</a>` : ""}
+            ${project.github ? `<a href="${project.github}" target="_blank" rel="noopener" class="pfProjectLink pfProjectLinkGhost pfMagBtn"><i class="fa-brands fa-github"></i> GitHub</a>` : ""}
           </div>
         </div>
         <div class="pfProjectInfo">
@@ -236,6 +213,7 @@
             ${project.tags.map((t) => `<span class="pfProjectTag">${t}</span>`).join("")}
           </div>
           <h3 class="pfProjectTitle">${project.title}</h3>
+          <p class="pfProjectRole">${project.role}</p>
           <p class="pfProjectDesc">${project.desc}</p>
           <div class="pfProjectStack">
             ${project.tech.map((t) => `<span>${t}</span>`).join("")}
